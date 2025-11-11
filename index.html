@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Data Structures - Programs (Source + Output)</title>
+<style>
+  :root{
+    --bg:#fbfbfb; --card:#fff; --muted:#666; --accent:#163a78; --border:#dcdcdc;
+    --mono: "Courier New", Courier, monospace;
+  }
+  [data-theme="dark"]{
+    --bg:#0f1720; --card:#0b1220; --muted:#aab0c2; --accent:#7fc3ff; --border:#233044;
+  }
+  html,body{height:100%}
+  body{
+    margin:0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:var(--bg); color:var(--muted); -webkit-font-smoothing:antialiased;
+  }
+
+  header{
+    padding:20px 28px; display:flex; gap:16px; align-items:center; justify-content:space-between;
+    border-bottom:1px solid var(--border); background:linear-gradient(180deg, rgba(255,255,255,0.4), transparent);
+  }
+  header h1{margin:0; color:var(--accent); font-size:20px; letter-spacing:0.6px}
+  header .controls{display:flex; gap:8px; align-items:center}
+  header button{padding:8px 12px; background:transparent;border:1px solid var(--border); color:var(--muted); border-radius:6px; cursor:pointer}
+  .container{max-width:1100px;margin:28px auto;padding:0 20px;}
+
+  /* Index / TOC box */
+  .toc{
+    border:2px solid var(--border); background:var(--card); padding:18px; border-radius:6px; box-shadow:0 6px 18px rgba(0,0,0,0.03);
+  }
+  .toc h2{margin:0 0 14px 0; color:var(--accent); text-align:center; font-size:22px}
+  .toc table{width:100%; border-collapse:collapse; font-size:14px; color:var(--muted)}
+  .toc th, .toc td{border:1px solid var(--border); padding:8px; text-align:left}
+  .toc .pnum{width:70px; text-align:center}
+  .toc .sig{width:60px; text-align:center}
+
+  /* Program list */
+  .programs{margin-top:22px; display:grid; gap:12px}
+  .prog{
+    border:1px solid var(--border); background:var(--card); padding:12px; border-radius:8px;
+    transition:box-shadow .15s ease;
+  }
+  .prog:hover{box-shadow:0 10px 30px rgba(0,0,0,0.06)}
+  .prog .head{display:flex; justify-content:space-between; align-items:center; gap:12px}
+  .prog h3{margin:0; color:var(--accent); font-size:16px}
+  .prog .meta{font-size:13px; color:var(--muted)}
+  .prog .actions{display:flex; gap:8px}
+  .btn{padding:6px 10px; border-radius:6px; cursor:pointer; border:1px solid var(--border); background:transparent; color:var(--muted); font-size:13px}
+
+  .panel{margin-top:12px; display:flex; gap:12px; flex-wrap:wrap}
+  pre.code{
+    flex:1 1 580px; margin:0; padding:12px; border-radius:6px; background:#0f1720; color:#e6eef8;
+    font-family:var(--mono); font-size:13px; overflow:auto; max-height:340px;
+  }
+  [data-theme="dark"] pre.code{background:#071423}
+  .output{
+    width:240px; min-width:220px; border-radius:6px; padding:10px; background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    font-family:var(--mono); color:var(--muted); font-size:13px; border:1px dashed var(--border); height:max-content;
+  }
+  .copy-hint{font-size:12px; color:var(--muted); margin-top:8px}
+
+  /* small */
+  @media (max-width:880px){
+    .panel{flex-direction:column}
+    .output{width:100%}
+    pre.code{flex-basis:100%}
+  }
+
+  footer{margin:36px 0; text-align:center; color:var(--muted); font-size:13px}
+  a.anchor{color:var(--accent); text-decoration:none}
+</style>
+</head>
+<body data-theme="light">
+<header>
+  <div>
+    <h1>Data Structures — Programs (Source & Outputs)</h1>
+    <div style="font-size:12px;color:var(--muted)">Contains 19 programs with code + sample outputs</div>
+  </div>
+  <div class="controls">
+    <button id="toggleTheme" title="Toggle dark/light">Toggle theme</button>
+    <button id="searchBtn" title="Filter programs">Search</button>
+    <input id="searchInput" placeholder="search program..." style="display:none;padding:8px;border:1px solid var(--border);border-radius:6px" />
+  </div>
+</header>
+
+<main class="container">
+  <section class="toc" aria-label="Index">
+    <h2>INDEX</h2>
+    <table>
+      <thead>
+        <tr><th>CONTENT</th><th class="pnum">PAGE NO.</th><th class="sig">SIGN.</th></tr>
+      </thead>
+      <tbody id="tocBody">
+        <!-- Filled by JS so entries match programs -->
+      </tbody>
+    </table>
+  </section>
+
+  <section class="programs" id="programList" aria-label="Programs">
+    <!-- JS will render program cards here -->
+  </section>
+
+  <footer>
+    Built with HTML · CSS · JavaScript — sample outputs are illustrative. Use copy to paste code into a C compiler (gcc/clang).
+  </footer>
+</main>
+
+<script>
+/*
+ Single-page program renderer.
+ Each program has: id, title, page, code (C), outputSample
+*/
+const programs = [
+  { id:1, title:"PROGRAM 1: Traversal in array", page:"1",
+    code:
+`#include <stdio.h>
+int main(){
+    int a[] = {2,4,6,8,10};
+    int n = sizeof(a)/sizeof(a[0]);
+    printf("Array traversal:\\n");
+    for(int i=0;i<n;i++){
+        printf("a[%d] = %d\\n", i, a[i]);
+    }
+    return 0;
+}`,
+    output:`Array traversal:
+a[0] = 2
+a[1] = 4
+a[2] = 6
+a[3] = 8
+a[4] = 10`
+  },
+
+  { id:2, title:"PROGRAM 2: Insert element in array", page:"2",
+    code:
+`#include <stdio.h>
+int main(){
+    int a[10] = {1,2,4,5};
+    int n = 4, pos = 2, val = 3; // insert 3 at index 2
+    for(int i = n; i > pos; i--) a[i] = a[i-1];
+    a[pos] = val; n++;
+    printf("After insertion:\\n");
+    for(int i=0;i<n;i++) printf("%d ", a[i]);
+    return 0;
+}`,
+    output:`After insertion:
+1 2 3 4 5`
+  },
+
+  { id:3, title:"PROGRAM 3: Delete element in array", page:"3",
+    code:
+`#include <stdio.h>
+int main(){
+    int a[] = {10,20,30,40,50};
+    int n = 5, pos = 2; // remove index 2 (30)
+    for(int i=pos;i<n-1;i++) a[i]=a[i+1];
+    n--;
+    printf("After deletion:\\n");
+    for(int i=0;i<n;i++) printf("%d ", a[i]);
+    return 0;
+}`,
+    output:`After deletion:
+10 20 40 50`
+  },
+
+  { id:4, title:"PROGRAM 4: Bubble sort", page:"4",
+    code:
+`#include <stdio.h>
+void bubble(int arr[], int n){
+    for(int i=0;i<n-1;i++){
+        for(int j=0;j<n-i-1;j++){
+            if(arr[j] > arr[j+1]){
+                int t = arr[j]; arr[j]=arr[j+1]; arr[j+1]=t;
+            }
+        }
+    }
+}
+int main(){
+    int a[] = {64,25,12,22,11};
+    int n = sizeof(a)/sizeof(a[0]);
+    bubble(a,n);
+    printf("Sorted: ");
+    for(int i=0;i<n;i++) printf("%d ", a[i]);
+    return 0;
+}`,
+    output:`Sorted: 11 12 22 25 64`
+  },
+
+  { id:5, title:"PROGRAM 5: Insertion sort", page:"5",
+    code:
+`#include <stdio.h>
+void insertionSort(int a[], int n){
+    for(int i=1;i<n;i++){
+        int key=a[i], j=i-1;
+        while(j>=0 && a[j]>key){ a[j+1]=a[j]; j--; }
+        a[j+1]=key;
+    }
+}
+int main(){
+    int a[] = {12,11,13,5,6};
+    int n = sizeof(a)/sizeof(a[0]);
+    insertionSort(a,n);
+    for(int i=0;i<n;i++) printf("%d ", a[i]);
+    return 0;
+}`,
+    output:`5 6 11 12 13`
+  },
+
+  { id:6, title:"PROGRAM 6: Selection sort", page:"6",
+    code:
+`#include <stdio.h>
+void selectionSort(int a[], int n){
+    for(int i=0;i<n-1;i++){
+        int min=i;
+        for(int j=i+1;j<n;j++) if(a[j]<a[min]) min=j;
+        int t=a[i]; a[i]=a[min]; a[min]=t;
+    }
+}
+int main(){
+    int a[] = {29,10,14,37,13};
+    int n = sizeof(a)/sizeof(a[0]);
+    selectionSort(a,n);
+    for(int i=0;i<n;i++) printf("%d ", a[i]);
+    return 0;
+}`,
+    output:`10 13 14 29 37`
+  },
+
+  { id:7, title:"PROGRAM 7: Merge sort", page:"7-8",
+    code:
+`#include <stdio.h>
+#include <stdlib.h>
+void merge(int a[], int l, int m, int r){
+    int n1=m-l+1, n2=r-m;
+    int L[n1], R[n2];
+    for(int i=0;i<n1;i++) L[i]=a[l+i];
+    for(int j=0;j<n2;j++) R[j]=a[m+1+j];
+    int i=0,j=0,k=l;
+    while(i<n1 && j<n2) a[k++] = (L[i] <= R[j]) ? L[i++] : R[j++];
+    while(i<n1) a[k++]=L[i++];
+    while(j<n2) a[k++]=R[j++];
+}
+void mergeSort(int a[], int l, int r){
+    if(l<r){
+        int m = l + (r-l)/2;
+        mergeSort(a,l,m);
+        mergeSort(a,m+1,r);
+        merge(a,l,m,r);
+    }
+}
+int main(){
+    int a[] = {12,11,13,5,6,7};
+    int n = sizeof(a)/sizeof(a[0]);
+    mergeSort(a,0,n-1);
+    for(int i=0;i<n;i++) printf("%d ", a[i]);
+    return 0;
+}`,
+    output:`5 6 7 11 12 13`
+  },
+
+  { id:8, title:"PROGRAM 8: Quick sort", page:"9-10",
+    code:
+`#include <stdio.h>
+int partition(int a[], int low, int high){
+    int pivot=a[high], i=low-1;
+    for(int j=low;j<high;j++)
+        if(a[j] < pivot){ i++; int t=a[i]; a[i]=a[j]; a[j]=t; }
+    int t=a[i+1]; a[i+1]=a[high]; a[high]=t;
+    return i+1;
+}
+void quickSort(int a[], int low, int high){
+    if(low < high){
+        int pi = partition(a,low,high);
+        quickSort(a, low, pi-1);
+        quickSort(a, pi+1, high);
+    }
+}
+int main(){
+    int a[] = {10,7,8,9,1,5};
+    int n = sizeof(a)/sizeof(a[0]);
+    quickSort(a,0,n-1);
+    for(int i=0;i<n;i++) printf("%d ", a[i]);
+    return 0;
+}`,
+    output:`1 5 7 8 9 10`
+  },
+
+  { id:9, title:"PROGRAM 9: Linear search", page:"11",
+    code:
+`#include <stdio.h>
+int linearSearch(int a[], int n, int key){
+    for(int i=0;i<n;i++) if(a[i]==key) return i;
+    return -1;
+}
+int main(){
+    int a[] = {5,3,10,2,8};
+    int n = sizeof(a)/sizeof(a[0]);
+    int key = 10;
+    int idx = linearSearch(a,n,key);
+    if(idx!=-1) printf("Found at index %d", idx);
+    else printf("Not found");
+    return 0;
+}`,
+    output:`Found at index 2`
+  },
+
+  { id:10, title:"PROGRAM 10: Binary search", page:"12",
+    code:
+`#include <stdio.h>
+int binarySearch(int a[], int n, int key){
+    int l=0, r=n-1;
+    while(l<=r){
+        int m = l + (r-l)/2;
+        if(a[m]==key) return m;
+        else if(a[m] < key) l = m+1;
+        else r = m-1;
+    }
+    return -1;
+}
+int main(){
+    int a[] = {1,3,5,7,9,11};
+    int n = sizeof(a)/sizeof(a[0]);
+    int key = 7;
+    int idx = binarySearch(a,n,key);
+    printf("Index: %d", idx);
+    return 0;
+}`,
+    output:`Index: 3`
+  },
+
+  { id:11, title:"PROGRAM 11: Stack using array", page:"13-14",
+    code:
+`#include <stdio.h>
+#define MAX 5
+int stack[MAX], top=-1;
+void push(int x){ if(top==MAX-1) return; stack[++top]=x; }
+int pop(){ if(top==-1) return -1; return stack[top--]; }
+int main(){
+    push(10); push(20); push(30);
+    printf("Popped: %d\\n", pop());
+    printf("Current stack: ");
+    for(int i=0;i<=top;i++) printf("%d ", stack[i]);
+    return 0;
+}`,
+    output:`Popped: 30
+Current stack: 10 20`
+  },
+
+  { id:12, title:"PROGRAM 12: Linear queue using array", page:"15-16",
+    code:
+`#include <stdio.h>
+#define MAX 5
+int q[MAX], front=0, rear=-1;
+void enqueue(int x){ if(rear==MAX-1) return; q[++rear]=x; }
+int dequeue(){ if(front>rear) return -1; return q[front++]; }
+int main(){
+    enqueue(5); enqueue(7); enqueue(9);
+    printf("Dequeued: %d\\n", dequeue());
+    printf("Queue forward: ");
+    for(int i=front;i<=rear;i++) printf("%d ", q[i]);
+    return 0;
+}`,
+    output:`Dequeued: 5
+Queue forward: 7 9`
+  },
+
+  { id:13, title:"PROGRAM 13: Circular queue using array", page:"17-18",
+    code:
+`#include <stdio.h>
+#define MAX 5
+int cq[MAX], front=-1, rear=-1;
+int isFull(){ return (front== (rear+1)%MAX); }
+int isEmpty(){ return front==-1; }
+void enqueue(int x){
+  if(isFull()) return;
+  if(isEmpty()) front=rear=0; else rear = (rear+1)%MAX;
+  cq[rear]=x;
+}
+int dequeue(){
+  if(isEmpty()) return -1;
+  int v=cq[front];
+  if(front==rear) front=rear=-1; else front=(front+1)%MAX;
+  return v;
+}
+int main(){
+  enqueue(1); enqueue(2); enqueue(3); enqueue(4);
+  printf("Dequeued: %d\\n", dequeue());
+  enqueue(5); enqueue(6);
+  printf("Queue: ");
+  if(!isEmpty()){
+    int i=front;
+    while(1){
+      printf("%d ", cq[i]);
+      if(i==rear) break;
+      i=(i+1)%MAX;
+    }
+  }
+  return 0;
+}`,
+    output:`Dequeued: 1
+Queue: 2 3 4 5 6`
+  },
+
+  { id:14, title:"PROGRAM 14: Linear linked list (insert + traverse)", page:"19-21",
+    code:
+`#include <stdio.h>
+#include <stdlib.h>
+struct Node{ int data; struct Node* next; };
+void push(struct Node** head, int val){
+  struct Node* n = malloc(sizeof(*n)); n->data=val; n->next=*head; *head=n;
+}
+void printList(struct Node* h){ while(h){ printf("%d -> ", h->data); h=h->next; } printf("NULL\\n"); }
+int main(){
+  struct Node* head = NULL;
+  push(&head, 10); push(&head, 20); push(&head, 30);
+  printList(head);
+  return 0;
+}`,
+    output:`30 -> 20 -> 10 -> NULL`
+  },
+
+  { id:15, title:"PROGRAM 15: Doubly linked list (insert + traverse)", page:"22-24",
+    code:
+`#include <stdio.h>
+#include <stdlib.h>
+struct Node{ int data; struct Node* prev; struct Node* next; };
+void push(struct Node** head, int val){
+  struct Node* n = malloc(sizeof(*n)); n->data=val; n->prev=NULL; n->next=*head;
+  if(*head) (*head)->prev = n;
+  *head = n;
+}
+void printForward(struct Node* h){ while(h){ printf("%d ", h->data); h = h->next; } printf("\\n"); }
+int main(){
+  struct Node* head=NULL;
+  push(&head,1); push(&head,2); push(&head,3);
+  printForward(head);
+  return 0;
+}`,
+    output:`3 2 1`
+  },
+
+  { id:16, title:"PROGRAM 16: Insert in binary tree", page:"25-26",
+    code:
+`#include <stdio.h>
+#include <stdlib.h>
+struct Node{ int data; struct Node* left; struct Node* right; };
+struct Node* newNode(int v){ struct Node* n = malloc(sizeof(*n)); n->data=v; n->left=n->right=NULL; return n; }
+struct Node* insert(struct Node* root, int v){
+  if(!root) return newNode(v);
+  if(v < root->data) root->left = insert(root->left, v);
+  else root->right = insert(root->right, v);
+  return root;
+}
+void inorder(struct Node* r){ if(!r) return; inorder(r->left); printf("%d ", r->data); inorder(r->right); }
+int main(){
+  struct Node* root=NULL;
+  int vals[] = {50,30,70,20,40,60,80};
+  for(int i=0;i<7;i++) root = insert(root, vals[i]);
+  inorder(root);
+  return 0;
+}`,
+    output:`20 30 40 50 60 70 80`
+  },
+
+  { id:17, title:"PROGRAM 17: Delete in binary tree (sample: delete leaf)", page:"27-30",
+    code:
+`#include <stdio.h>
+#include <stdlib.h>
+struct Node{ int data; struct Node* left; struct Node* right; };
+struct Node* newNode(int v){ struct Node* n = malloc(sizeof(*n)); n->data=v; n->left=n->right=NULL; return n; }
+struct Node* insert(struct Node* root, int v){
+  if(!root) return newNode(v);
+  if(v < root->data) root->left = insert(root->left, v);
+  else root->right = insert(root->right, v);
+  return root;
+}
+// Simple delete of a value (works for nodes with <=1 child in this compact example)
+struct Node* minValueNode(struct Node* node){
+  struct Node* current = node;
+  while(current && current->left) current=current->left;
+  return current;
+}
+struct Node* deleteNode(struct Node* root, int key){
+  if(!root) return root;
+  if(key < root->data) root->left = deleteNode(root->left, key);
+  else if(key > root->data) root->right = deleteNode(root->right, key);
+  else {
+    if(!root->left){ struct Node* t = root->right; free(root); return t; }
+    else if(!root->right){ struct Node* t = root->left; free(root); return t; }
+    struct Node* t = minValueNode(root->right);
+    root->data = t->data;
+    root->right = deleteNode(root->right, t->data);
+  }
+  return root;
+}
+void inorder(struct Node* r){ if(!r) return; inorder(r->left); printf("%d ", r->data); inorder(r->right); }
+int main(){
+  struct Node* root=NULL;
+  int vals[] = {50,30,70,20,40,60,80};
+  for(int i=0;i<7;i++) root = insert(root, vals[i]);
+  root = deleteNode(root, 20); // delete leaf 20
+  inorder(root);
+  return 0;
+}`,
+    output:`30 40 50 60 70 80`
+  },
+
+  { id:18, title:"PROGRAM 18: Search in binary tree (inorder + find)", page:"31-32",
+    code:
+`#include <stdio.h>
+#include <stdlib.h>
+struct Node{ int data; struct Node* left; struct Node* right; };
+struct Node* newNode(int v){ struct Node* n = malloc(sizeof(*n)); n->data=v; n->left=n->right=NULL; return n; }
+int search(struct Node* root,int key){
+  if(!root) return 0;
+  if(root->data==key) return 1;
+  return search(root->left,key) || search(root->right,key);
+}
+int main(){
+  struct Node* root = newNode(10);
+  root->left = newNode(5); root->right = newNode(15);
+  printf("Found 15? %s", search(root,15) ? "Yes" : "No");
+  return 0;
+}`,
+    output:`Found 15? Yes`
+  },
+
+  { id:19, title:"PROGRAM 19: Graph traversal (BFS sample)", page:"33-34",
+    code:
+`#include <stdio.h>
+#include <stdlib.h>
+#define MAX 6
+void bfs(int g[MAX][MAX], int n, int start){
+    int visited[MAX]={0}, q[MAX], front=0,rear=0;
+    q[rear++]=start; visited[start]=1;
+    while(front<rear){
+        int v=q[front++]; printf("%d ", v);
+        for(int i=0;i<n;i++){
+            if(g[v][i] && !visited[i]){ visited[i]=1; q[rear++]=i; }
+        }
+    }
+}
+int main(){
+    int n=5;
+    int graph[MAX][MAX] = {
+      {0,1,1,0,0},
+      {1,0,0,1,0},
+      {1,0,0,1,1},
+      {0,1,1,0,1},
+      {0,0,1,1,0}
+    };
+    bfs(graph,n,0);
+    return 0;
+}`,
+    output:`0 1 2 3 4`
+  }
+
+];
+
+// Render TOC and program cards
+const tocBody = document.getElementById('tocBody');
+const programList = document.getElementById('programList');
+
+programs.forEach((p, idx) => {
+  // TOC row
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><a class="anchor" href="#prog-${p.id}">${p.title}</a></td><td class="pnum">${p.page}</td><td class="sig"></td>`;
+  tocBody.appendChild(tr);
+
+  // Program card
+  const card = document.createElement('article');
+  card.className = 'prog';
+  card.id = `prog-${p.id}`;
+  card.innerHTML = `
+    <div class="head">
+      <div>
+        <h3>${p.title}</h3>
+        <div class="meta">Page: ${p.page} • Program #${p.id}</div>
+      </div>
+      <div class="actions">
+        <button class="btn openBtn">Open</button>
+        <button class="btn copyAllBtn" title="Copy code">Copy code</button>
+        <a class="btn" href="#prog-${p.id}">Link</a>
+      </div>
+    </div>
+    <div class="panel" style="display:none">
+      <pre class="code" tabindex="0"></pre>
+      <div class="output" aria-label="Sample output"><strong>Output</strong><pre style="margin:8px 0 0 0; font-family:var(--mono); font-size:13px; color:var(--muted)"></pre></div>
+    </div>
+    <div class="copy-hint" style="display:none">Code copied to clipboard.</div>
+  `;
+  programList.appendChild(card);
+
+  // fill code and output
+  const codeEl = card.querySelector('pre.code');
+  const outPre = card.querySelector('.output pre');
+  codeEl.textContent = p.code;
+  outPre.textContent = p.output;
+
+  // behaviors
+  const openBtn = card.querySelector('.openBtn');
+  const panel = card.querySelector('.panel');
+  const copyAllBtn = card.querySelector('.copyAllBtn');
+  const hint = card.querySelector('.copy-hint');
+
+  openBtn.addEventListener('click', ()=> {
+    const visible = panel.style.display !== 'none';
+    panel.style.display = visible ? 'none' : 'flex';
+    openBtn.textContent = visible ? 'Open' : 'Close';
+  });
+
+  copyAllBtn.addEventListener('click', async ()=> {
+    try{
+      await navigator.clipboard.writeText(p.code);
+      hint.style.display = 'block';
+      setTimeout(()=> hint.style.display = 'none', 1600);
+    }catch(e){
+      alert('Copy failed — select and copy manually.');
+    }
+  });
+
+});
+
+// Search toggling
+const searchBtn = document.getElementById('searchBtn');
+const searchInput = document.getElementById('searchInput');
+searchBtn.addEventListener('click', ()=> {
+  const showing = searchInput.style.display !== 'none';
+  searchInput.style.display = showing ? 'none' : 'inline-block';
+  if(!showing) searchInput.focus();
+});
+searchInput.addEventListener('input', ()=> {
+  const q = searchInput.value.trim().toLowerCase();
+  programList.querySelectorAll('.prog').forEach(card=>{
+    const title = card.querySelector('h3').textContent.toLowerCase();
+    card.style.display = title.includes(q) ? 'block' : 'none';
+  });
+});
+
+// Theme toggle
+const toggleThemeBtn = document.getElementById('toggleTheme');
+toggleThemeBtn.addEventListener('click', ()=>{
+  const root = document.body;
+  const newT = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', newT);
+});
+
+// deep-link: open program if hash present
+function handleHash(){
+  const h = location.hash;
+  if(h && h.startsWith('#prog-')){
+    const el = document.querySelector(h);
+    if(el){
+      const btn = el.querySelector('.openBtn');
+      const panel = el.querySelector('.panel');
+      if(panel && panel.style.display==='none'){
+        btn.click();
+      }
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  }
+}
+window.addEventListener('hashchange', handleHash);
+handleHash();
+
+</script>
+</body>
+</html>
